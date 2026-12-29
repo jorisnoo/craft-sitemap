@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-12-29
+
+### Fixed
+
+- Leave out Matrix entries that belong to a draft. Sitemaps cached with such links are rebuilt after the update.
+- Answer with 503 and `Retry-After` when a crawler arrives while the sitemap is being generated, so it tries again later.
+
 ## [1.2.0] - 2026-11-19
 
 ### Fixed
