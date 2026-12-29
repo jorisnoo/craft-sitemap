@@ -6,6 +6,7 @@ use Craft;
 use craft\models\Site;
 use craft\web\Controller;
 use craft\web\Response;
+use craft\web\ServiceUnavailableHttpException;
 use Noo\CraftSitemap\Config;
 use Noo\CraftSitemap\Module;
 use Noo\CraftSitemap\RobotsTxt;
@@ -13,7 +14,6 @@ use Noo\CraftSitemap\SitemapGenerator;
 use Noo\CraftSitemap\SitemapPages;
 use yii\caching\TagDependency;
 use yii\web\NotFoundHttpException;
-use yii\web\ServiceUnavailableHttpException;
 
 class SitemapController extends Controller
 {
@@ -73,7 +73,7 @@ class SitemapController extends Controller
         }
 
         $ids = array_map(static fn (Site $s) => $s->id, $sites);
-        $key = 'craft-sitemap:v2:'.implode(',', $ids).':'.(int) (count($all) > 1);
+        $key = 'craft-sitemap:v3:'.implode(',', $ids).':'.(int) (count($all) > 1);
         $cache = Craft::$app->getCache();
         $read = static function () use ($cache, $key, $sites, $target, $page) {
             $manifest = $cache->get($key);
