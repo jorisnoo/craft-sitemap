@@ -23,8 +23,10 @@ xml=$(craft request sitemap.xml)
 [[ "$xml" == *'<loc>https://sitemap.example/shop/visible</loc>'* && "$xml" != *'/hidden</loc>'* ]] || { echo "Unexpected sitemap: $xml" >&2; exit 1; }
 [[ $(craft request sitemap-DEFAULT.xml) == "$xml" ]]
 craft rename
-xml=$(craft request sitemap.xml)
+xml=$(craft request sitemap.xml overlap)
 [[ "$xml" == *'/renamed</loc>'* && "$xml" != *'/visible</loc>'* ]]
+[[ $(craft request sitemap.xml) == "$xml" && $(craft request sitemap-default.xml) == "$xml" ]]
+[[ $(craft request sitemap.xml headers) == '200 none' ]]
 [[ $(craft request robots.txt) == *'Sitemap: https://sitemap.example/shop/sitemap.xml'* ]]
 printf 'User-agent: *\nDisallow: /private/\n' > "$root/templates/robots.txt.twig"
 [[ $(craft request robots.txt) == *'Disallow: /private/'* ]]

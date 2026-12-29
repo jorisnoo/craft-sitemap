@@ -6,6 +6,7 @@ use Craft;
 use craft\models\Site;
 use craft\web\Controller;
 use craft\web\Response;
+use craft\web\ServiceUnavailableHttpException;
 use Noo\CraftSitemap\Config;
 use Noo\CraftSitemap\Module;
 use Noo\CraftSitemap\RobotsTxt;
@@ -13,7 +14,6 @@ use Noo\CraftSitemap\SitemapGenerator;
 use Noo\CraftSitemap\SitemapPages;
 use yii\caching\TagDependency;
 use yii\web\NotFoundHttpException;
-use yii\web\ServiceUnavailableHttpException;
 
 class SitemapController extends Controller
 {
