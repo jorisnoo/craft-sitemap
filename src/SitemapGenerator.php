@@ -9,6 +9,7 @@ use craft\elements\Category;
 use craft\elements\db\ElementQuery;
 use craft\elements\Entry;
 use craft\helpers\App;
+use craft\helpers\ElementHelper;
 use craft\models\Site;
 use craft\web\View;
 use DateTimeImmutable;
@@ -136,6 +137,10 @@ class SitemapGenerator
                 }
                 $id = $element->id;
                 $siteId = $element->siteId;
+                // A nested entry can be canonical while its owner is still a draft.
+                if (ElementHelper::isDraft($element)) {
+                    continue;
+                }
                 $site = $element->getSite();
                 $route = $element->getRoute();
                 if (! $route || (is_array($route) && ($route[0] ?? null) === 'templates/render' && ! $this->templateExists($site, $route[1]['template'] ?? ''))) {

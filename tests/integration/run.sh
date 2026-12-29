@@ -27,10 +27,25 @@ xml=$(craft request sitemap.xml overlap)
 [[ "$xml" == *'/renamed</loc>'* && "$xml" != *'/visible</loc>'* ]]
 [[ $(craft request sitemap.xml) == "$xml" && $(craft request sitemap-default.xml) == "$xml" ]]
 [[ $(craft request sitemap.xml headers) == '200 none' ]]
+
+craft drafts
+craft legacy-cache
+xml=$(craft request sitemap.xml)
+[[ "$xml" == *'/nestlive</loc>'* && "$xml" == *'/nestlive/nest</loc>'* && "$xml" == *'/renamed</loc>'* ]]
+[[ "$xml" != *'unreleased'* && "$xml" != *'nestdraft'* ]] || { echo "Unexpected draft sitemap: $xml" >&2; exit 1; }
+[[ $(craft request sitemap-default.xml) == "$xml" ]]
+
+craft publish nestlive
+xml=$(craft request sitemap.xml)
+[[ "$xml" == *'/nestlive/unreleased</loc>'* && "$xml" == *'/nestlive/nest</loc>'* && "$xml" != *'nestdraft'* ]]
+craft publish nestdraft
+xml=$(craft request sitemap.xml)
+[[ "$xml" == *'/nestdraft</loc>'* && "$xml" == *'/nestdraft/nest</loc>'* ]]
+
 [[ $(craft request robots.txt) == *'Sitemap: https://sitemap.example/shop/sitemap.xml'* ]]
 printf 'User-agent: *\nDisallow: /private/\n' > "$root/templates/robots.txt.twig"
 [[ $(craft request robots.txt) == *'Disallow: /private/'* ]]
 printf 'User-agent: *\nDisallow: /routed/\n' > "$root/templates/policy.twig"
 printf "%s\n" "<?php return ['robots.txt' => ['template' => 'policy']];" > "$root/config/routes.php"
 [[ $(craft request robots.txt) == *'Disallow: /routed/'* ]]
-echo 'Craft integration: index, page, template resolution, mount and robots precedence passed.'
+echo 'Craft integration: index, page, rebuild retries, Matrix drafts, template resolution, mount and robots precedence passed.'

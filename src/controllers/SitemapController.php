@@ -73,7 +73,7 @@ class SitemapController extends Controller
         }
 
         $ids = array_map(static fn (Site $s) => $s->id, $sites);
-        $key = 'craft-sitemap:v2:'.implode(',', $ids).':'.(int) (count($all) > 1);
+        $key = 'craft-sitemap:v3:'.implode(',', $ids).':'.(int) (count($all) > 1);
         $cache = Craft::$app->getCache();
         $read = static function () use ($cache, $key, $sites, $target, $page) {
             $manifest = $cache->get($key);
