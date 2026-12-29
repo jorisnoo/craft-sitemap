@@ -24,3 +24,10 @@ test:
 
 # Run all checks
 check: lint-check test
+
+# Run the checks GitHub runs, with the installed dependencies
+verify: lint-check
+    composer validate --no-check-publish
+    composer audit
+    vendor/bin/pest
+    bash scripts/with-test-mysql.sh bash tests/integration/run.sh
